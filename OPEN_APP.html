@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrugLoad WhatsApp Calling System - Launcher</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        .button {
+            display: inline-block;
+            padding: 15px 40px;
+            margin: 10px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        .status {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        .instructions {
+            margin-top: 30px;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        .instructions h3 {
+            margin-top: 0;
+        }
+        .instructions ol {
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>DrugLoad WhatsApp Calling System</h1>
+        <p class="subtitle">Professional Multi-Account Management Platform</p>
+        
+        <a href="http://localhost:3000" class="button" target="_blank" id="openApp">
+            🚀 Open Application
+        </a>
+        
+        <div class="status" id="status">
+            <strong>Status:</strong> <span id="statusText">Checking server...</span>
+        </div>
+        
+        <div class="instructions">
+            <h3>📋 Quick Start Instructions:</h3>
+            <ol>
+                <li><strong>First Time Setup:</strong> Double-click <code>BUILD_AND_START.bat</code> to build and start</li>
+                <li><strong>Daily Use:</strong> Double-click <code>START_SERVER.bat</code> to start the server</li>
+                <li><strong>Access:</strong> Open <code>http://localhost:3000</code> in your browser</li>
+                <li><strong>Or:</strong> Click the "Open Application" button above (after server starts)</li>
+            </ol>
+            <p style="margin-top: 15px; font-size: 0.85rem; opacity: 0.8;">
+                💡 <strong>Tip:</strong> Keep the server window open while using the application
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Check if server is running
+        function checkServer() {
+            fetch('http://localhost:3000/api/status')
+                .then(response => {
+                    if (response.ok) {
+                        document.getElementById('statusText').innerHTML = 
+                            '<span style="color: #4ade80;">✅ Server is running!</span>';
+                        document.getElementById('openApp').style.display = 'inline-block';
+                    } else {
+                        document.getElementById('statusText').innerHTML = 
+                            '<span style="color: #fbbf24;">⚠️ Server responded but may have issues</span>';
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('statusText').innerHTML = 
+                        '<span style="color: #f87171;">❌ Server is not running. Please start the server first!</span>';
+                    document.getElementById('openApp').style.display = 'none';
+                });
+        }
+
+        // Check server status on load and every 5 seconds
+        checkServer();
+        setInterval(checkServer, 5000);
+    </script>
+</body>
+</html>
+

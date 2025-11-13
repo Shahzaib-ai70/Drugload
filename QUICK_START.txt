@@ -1,0 +1,49 @@
+========================================
+DrugLoad WhatsApp Calling System
+Quick Start Guide
+========================================
+
+📦 FIRST TIME SETUP:
+--------------------
+1. Double-click: BUILD_AND_START.bat
+   - This will build the frontend and start the server
+   - Wait for "Compiled successfully" message
+   - Server will start automatically
+
+🚀 DAILY USE:
+-------------
+1. Double-click: START_SERVER.bat
+   - Starts the server (frontend is already built)
+   - Opens on: http://localhost:3000
+
+🌐 ACCESS THE APPLICATION:
+--------------------------
+Option 1: Open in browser
+   - Go to: http://localhost:3000
+   - The application will load directly
+
+Option 2: Use launcher
+   - Double-click: OPEN_APP.html
+   - Click "Open Application" button
+
+📁 FILES CREATED:
+-----------------
+- START_SERVER.bat      → Quick start (after first build)
+- BUILD_AND_START.bat   → Build + Start (first time only)
+- OPEN_APP.html         → Launcher page with status check
+
+💡 IMPORTANT:
+-------------
+- Keep the server window open while using the app
+- The frontend is now built and served from the backend
+- No need to run "npm start" in frontend folder anymore
+- Everything runs on port 3000 (single port)
+
+🔧 TO REBUILD FRONTEND:
+-----------------------
+If you make changes to frontend code:
+1. Run: BUILD_AND_START.bat (rebuilds and starts)
+2. Or manually: cd frontend && npm run build
+
+========================================
+

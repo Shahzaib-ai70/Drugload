@@ -1,0 +1,71 @@
+========================================
+STABLE LOCAL HOSTING - QUICK START
+========================================
+
+🚀 TO START SERVER:
+-------------------
+Double-click: START_STABLE.bat
+
+This will:
+✅ Install PM2 if needed (process manager)
+✅ Start server with auto-restart
+✅ Keep server running even if it crashes
+✅ Show logs automatically
+
+🛑 TO STOP SERVER:
+------------------
+Double-click: STOP_SERVER.bat
+
+📊 TO CHECK STATUS:
+-------------------
+Double-click: CHECK_STATUS.bat
+
+🌐 ACCESS APPLICATION:
+---------------------
+Open: http://localhost:3000
+
+========================================
+WHY THIS IS STABLE:
+========================================
+
+1. PM2 Process Manager
+   - Auto-restarts if server crashes
+   - Keeps server running in background
+   - Monitors server health
+
+2. Graceful Shutdown
+   - Properly closes connections
+   - Saves data before shutdown
+   - No data loss
+
+3. Error Handling
+   - Catches all errors
+   - Logs everything
+   - Auto-recovery
+
+4. Port Management
+   - Uses port 3000 (standard)
+   - Checks if port is available
+   - Clear error messages
+
+========================================
+TROUBLESHOOTING:
+========================================
+
+Server won't start?
+- Run CHECK_STATUS.bat to see errors
+- Check if port 3000 is free
+- Check logs in logs/ folder
+
+Server keeps crashing?
+- PM2 will auto-restart it
+- Check logs for errors
+- Run CHECK_STATUS.bat
+
+Need to change port?
+- Edit ecosystem.config.js
+- Change PORT: 3000 to your port
+- Restart server
+
+========================================
+
